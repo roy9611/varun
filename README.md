@@ -1,6 +1,6 @@
 # Varun — Business Model Validator, Updater & Problem-Solver Agent/Skill
 
-A first-principles **Claude Code Agent** and **Claude / Antigravity Skill** built from all **17 videos** in the [Katas YouTube Playlist](https://youtube.com/playlist?list=PLSAVyiM48sqvzLBEbPqD8TZpfu5UyzO9t).
+A first-principles **Claude Code Agent**, **Codex Skill**, and **Claude / Antigravity Skill** built from all **17 videos** in the [Katas YouTube Playlist](https://youtube.com/playlist?list=PLSAVyiM48sqvzLBEbPqD8TZpfu5UyzO9t).
 
 **`varun`** operates with an unsentimental, numbers-first operator persona to:
 1. **Validate & Update Business Models** — Audits any pitch, GTM plan, or business model across **7 Kata Stress-Test Pillars**, flags unverified assumptions (`[UNVERIFIED — RUN AI TEST]`), catches fatal traps, and rewrites/updates the business model with concrete unit economics, distribution plans, and 30/60/90-day Vertical Alpha slices.
@@ -12,9 +12,12 @@ A first-principles **Claude Code Agent** and **Claude / Antigravity Skill** buil
 
 ```text
 .
+├── AGENTS.md                        # Codex project-level instructions
 ├── .claude/
 │   ├── agents/varun.md              # Claude Code Agent definition
 │   └── skills/varun/SKILL.md        # Claude Code Skill definition
+├── .codex/
+│   └── skills/varun/                # Codex Skill + bundled references
 ├── .agents/
 │   └── skills/varun/SKILL.md        # Antigravity Skill definition
 ├── knowledge/
@@ -53,23 +56,25 @@ A first-principles **Claude Code Agent** and **Claude / Antigravity Skill** buil
 ## Installation
 
 ### Project-Level (Automatic)
-Clone this repository into your project or open it directly as your workspace. Both **Claude Code** (`.claude/`) and **Antigravity** (`.agents/`) will discover `varun` automatically.
+Clone this repository into your project or open it directly as your workspace. **Claude Code** (`.claude/`), **Codex** (`AGENTS.md` + `.codex/skills/varun/`), and **Antigravity** (`.agents/`) will discover `varun` automatically.
 
 ```bash
 git clone https://github.com/roy9611/varun.git
 ```
 
 ### Global Installation (Available in Every Workspace)
-Copy the agent, skill, and knowledge base to your global `~/.claude` and `~/.gemini/config` directories:
+Copy the agent, skills, and knowledge base to your global `~/.claude`, `~/.codex`, and `~/.gemini/config` directories:
 
 ```bash
 git clone https://github.com/roy9611/varun.git ~/varun
-mkdir -p ~/.claude/agents ~/.claude/skills/varun ~/.gemini/config/skills/varun
+mkdir -p ~/.claude/agents ~/.claude/skills/varun ~/.codex/skills/varun/references ~/.gemini/config/skills/varun
 cp ~/varun/.claude/agents/varun.md ~/.claude/agents/varun.md
 cp ~/varun/.claude/skills/varun/SKILL.md ~/.claude/skills/varun/SKILL.md
+cp ~/varun/.codex/skills/varun/SKILL.md ~/.codex/skills/varun/SKILL.md
+cp ~/varun/knowledge/*.md ~/.codex/skills/varun/references/
 cp ~/varun/.agents/skills/varun/SKILL.md ~/.gemini/config/skills/varun/SKILL.md
 ```
-*(If installing globally, update the `knowledge/` paths in the copied `varun.md` and `SKILL.md` to point to `~/varun/knowledge/`.)*
+*(In Codex, invoke with `$varun`. For Claude Code / Antigravity global installs, update `knowledge/` paths in the copied `varun.md` and `SKILL.md` to point to `~/varun/knowledge/`.)*
 
 ---
 
