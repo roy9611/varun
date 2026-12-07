@@ -1,0 +1,7 @@
+# Raw yt-dlp downloads and transcripts
+transcripts/
+clean_transcripts/
+*.vtt
+*.info.json
+.DS_Store
+__pycache__/
